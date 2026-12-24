@@ -122,7 +122,6 @@ For a large plan on a big-context session:
 
 Repeat worker and synthesize cycles until done.
 
-Deep version: `docs/04-course-claude-code.md`, `docs/05-course-techniques.md`.
 
 ---
 
@@ -190,7 +189,7 @@ Run 3-5 persona reviewers in parallel rather than one generalist.
 
 Read the agent's output and reuse its terminology in your follow-ups.
 If the codebase calls them Handlers, saying "processor" costs a search.
-Build a glossary once with explore subagents and keep it (full prompt in `docs/06`).
+Build a glossary once with explore subagents and keep it.
 
 ### Review your own prompting
 
@@ -198,7 +197,6 @@ Run `/prompt-review` at the end of a session, after the change is done.
 It quotes your actual prompts back, names the costliest habit, and gives rewrites.
 Template in `templates/commands/prompt-review.md`.
 
-Deep version: `docs/06-course-prompting-context-loops.md`.
 
 ---
 
@@ -253,7 +251,6 @@ For anything with a 5-10 step user flow (checkout, onboarding, role-gated featur
 Iterate on the artifact, then hand the finished HTML to a fresh session to integrate.
 Cheaper to iterate than repeated app edits, and it covers hard-to-reach states (admin-only flows, cancellation flows, OAuth) without reproducing them by hand.
 
-Deep version: `docs/04-course-claude-code.md`, `docs/05-course-techniques.md`.
 
 ---
 
@@ -354,7 +351,7 @@ Make the condition specific: "if you're writing code" matches almost everything 
 Symlink them if they should be byte-identical.
 Prefer `@AGENTS.md` referencing from one to the other if you need tool-specific sections to diverge, which you usually do.
 
-Deep version and four complete templates: `docs/01-claude-md.md`. Copy-ready files: `templates/claude-md/`.
+Four complete templates are in `templates/claude-md/`.
 
 ---
 
@@ -455,7 +452,7 @@ Naming the forbidden behaviour makes it more available to the model, not less.
 - **Verification skills that demand proof.** Refuse "the code looks correct" as output. Proof is command output, a screenshot, or a real run, produced in a fresh subagent so it is not biased by the builder's confidence.
 - **Turn a good blog post into a skill.** Models write what dominates their training data, which includes plenty of mediocre code. A newer best practice will not be followed unless codified. Then retrofit it: explore subagents find every violation, and parallel subagents grouped by file fix them.
 
-Deep version, full catalog, and authoring rules: `docs/02-skills.md`.
+Authoring rules: `templates/skills/write-a-skill/SKILL.md`.
 
 ---
 
@@ -550,7 +547,7 @@ If the next step needs only one item's own upstream result, a barrier just adds 
 - Any phase that writes files works in a fresh worktree and proves its own identity with `git rev-parse --show-toplevel` before trusting a git command.
 - Gate then merge, never auto-commit.
 
-Complete annotated template: `templates/workflows/example-audit.js`. Deep version: `docs/03-hooks-commands-settings-workflows.md`.
+Complete annotated template: `templates/workflows/example-audit.js`.
 
 ---
 
@@ -612,7 +609,7 @@ Relaunch Claude Code after any hook edit. Hooks are not hot-reloaded.
 - A plan review on `ExitPlanMode` that sends the approved plan to a different model family for a one-shot critique and prints it into context. Never blocks, degrades to a silent no-op if the other CLI is missing.
 - A Stop hook that catches the turn ending with an offer instead of an action, if that matches your working style.
 
-Annotated template: `templates/hooks/block-example-trap.py`. Deep version: `docs/03-hooks-commands-settings-workflows.md`.
+Annotated template: `templates/hooks/block-example-trap.py`.
 
 ---
 
@@ -753,7 +750,6 @@ Two fixes: ask it to point at the specific prompt text, tool result, or CLAUDE.m
 Treat all self-reflection as a hypothesis.
 For anything safety-critical, add a hook instead of relying on the model's word.
 
-Deep version: `docs/05-course-techniques.md`, `docs/06-course-prompting-context-loops.md`.
 
 ---
 
@@ -834,7 +830,6 @@ One real run did 21+ experiments over about 4 hours using only ~128k of context,
 
 Ingredients for any such loop: something changeable, a measurable metric, and a feedback cycle that runs without you.
 
-Deep version: `docs/06-course-prompting-context-loops.md`.
 
 ---
 
@@ -866,7 +861,6 @@ Agents default to reinventing, especially for anything released after their cuto
 Ask a *different* chat model to search, since in-tool search is weaker and a fresh context is unpolluted.
 Check the package is not deprecated: models happily recommend deprecated packages that dominate training data.
 
-Deep version: `docs/05-course-techniques.md`.
 
 ---
 
@@ -939,7 +933,6 @@ out, and hand it to a coding agent.
 **Ask the agent what confuses it.**
 As a codebase grows, ask directly, using several explore subagents from different starting positions, what patterns will cause it confusion when interpreting your future prompts.
 
-Deep version: `docs/05-course-techniques.md`.
 
 ---
 
@@ -1008,7 +1001,6 @@ Test any summarization prompt side by side against a plain "summarize" on conten
 When a service has no read-only MCP server, create a **read-only, short-lived** key named for its own deletion (`claude-code-delete-after-15-march`), ask your question in plain language, get a report, then delete the key.
 Check first whether an official read-only MCP server exists; prefer it.
 
-Deep version: `docs/07-course-daily-workflows.md`.
 
 ---
 
