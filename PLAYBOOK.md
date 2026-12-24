@@ -1112,8 +1112,6 @@ Added 2026-10. Once one session works well, the next limit is you: you become th
 Pick one session as the orchestrator.
 It reads what the others are doing, answers their small questions, and starts new sessions with the right model.
 Only it talks to you.
-The full working version is [claude-orchestrate](https://github.com/RyanCollinsAI/claude-orchestrate).
-
 **Give each session a task file, not a chat message.**
 A task file has a Goal, a Why, a Done-when, an Out-of-scope list, and a fixed report shape.
 The report shape is three lines: `Done`, `Proof`, `Next`.

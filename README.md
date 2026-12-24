@@ -10,7 +10,7 @@ Two things live here:
 Plus `templates/`, which has copy-pasteable settings, hooks, commands, subagents, skills, workflows, and output styles.
 
 `templates/skills/` also holds three working skills: `stow` (file what you learned in a session), `screenshot-critique` (a fresh-eyes visual check), and `write-a-skill`.
-To run many sessions at once, see [claude-orchestrate](https://github.com/RyanCollinsAI/claude-orchestrate) and section 18 of the playbook.
+To run many sessions at once, see section 18 of the playbook.
 
 Nothing here overwrites anything. Every step is additive.
 
